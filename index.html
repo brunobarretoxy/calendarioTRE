@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendário Eleitoral – Passo a Passo</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–azul: #0D3B8C;
+–azul-medio: #1557C0;
+–azul-claro: #3B82F6;
+–verde: #16A34A;
+–amarelo: #F59E0B;
+–cinza-bg: #F0F4F9;
+–cinza-borda: #CBD5E1;
+–texto: #0F172A;
+–texto-leve: #475569;
+–branco: #FFFFFF;
+–sombra: 0 4px 24px rgba(13,59,140,0.10);
+–sombra-forte: 0 8px 40px rgba(13,59,140,0.18);
+}
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+background: var(–cinza-bg);
+color: var(–texto);
+min-height: 100vh;
+}
+
+/* ===================== CAPA ===================== */
+.capa {
+background: linear-gradient(135deg, #0D3B8C 0%, #1557C0 50%, #1e40af 100%);
+padding: 60px 48px 56px;
+position: relative;
+overflow: hidden;
+}
+.capa::before {
+content: ‘’;
+position: absolute;
+top: -80px; right: -80px;
+width: 340px; height: 340px;
+border-radius: 50%;
+background: rgba(255,255,255,0.06);
+}
+.capa::after {
+content: ‘’;
+position: absolute;
+bottom: -60px; left: 30%;
+width: 200px; height: 200px;
+border-radius: 50%;
+background: rgba(255,255,255,0.04);
+}
+.capa-badge {
+display: inline-block;
+background: rgba(255,255,255,0.15);
+border: 1px solid rgba(255,255,255,0.3);
+color: #fff;
+font-family: ‘Sora’, sans-serif;
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 2px;
+text-transform: uppercase;
+padding: 6px 16px;
+border-radius: 100px;
+margin-bottom: 24px;
+}
+.capa-titulo {
+font-family: ‘Sora’, sans-serif;
+font-size: 38px;
+font-weight: 800;
+color: #fff;
+line-height: 1.15;
+margin-bottom: 12px;
+position: relative;
+}
+.capa-titulo span {
+color: #93C5FD;
+}
+.capa-sub {
+font-size: 16px;
+color: rgba(255,255,255,0.75);
+font-weight: 300;
+max-width: 480px;
+line-height: 1.6;
+margin-bottom: 36px;
+}
+.capa-icone-wrapper {
+display: flex;
+align-items: center;
+gap: 16px;
+position: relative;
+}
+.capa-icone {
+width: 64px; height: 64px;
+background: #fff;
+border-radius: 16px;
+display: flex; align-items: center; justify-content: center;
+font-size: 32px;
+box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+.capa-tag {
+background: #16A34A;
+color: #fff;
+font-family: ‘Sora’, sans-serif;
+font-size: 13px;
+font-weight: 700;
+padding: 8px 20px;
+border-radius: 100px;
+}
+
+/* ===================== INTRO BOX ===================== */
+.intro-box {
+background: #fff;
+border-left: 5px solid var(–azul-claro);
+border-radius: 0 12px 12px 0;
+margin: 36px 32px 0;
+padding: 24px 28px;
+box-shadow: var(–sombra);
+}
+.intro-box p {
+font-size: 15px;
+line-height: 1.7;
+color: var(–texto-leve);
+}
+.intro-box strong {
+color: var(–azul);
+}
+
+/* ===================== SEÇÃO PASSOS ===================== */
+.secao {
+padding: 36px 32px;
+}
+.secao-titulo {
+font-family: ‘Sora’, sans-serif;
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 2.5px;
+text-transform: uppercase;
+color: var(–azul-claro);
+margin-bottom: 24px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.secao-titulo::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: var(–cinza-borda);
+}
+
+/* ===================== PASSO CARD ===================== */
+.passo-card {
+background: #fff;
+border-radius: 16px;
+margin-bottom: 20px;
+box-shadow: var(–sombra);
+overflow: hidden;
+border: 1px solid #E2E8F0;
+transition: box-shadow 0.2s;
+}
+.passo-card:hover {
+box-shadow: var(–sombra-forte);
+}
+
+.passo-header {
+display: flex;
+align-items: center;
+gap: 16px;
+padding: 20px 24px 16px;
+}
+.passo-numero {
+width: 42px; height: 42px;
+border-radius: 12px;
+background: var(–azul);
+color: #fff;
+font-family: ‘Sora’, sans-serif;
+font-size: 18px;
+font-weight: 800;
+display: flex; align-items: center; justify-content: center;
+flex-shrink: 0;
+}
+.passo-info h3 {
+font-family: ‘Sora’, sans-serif;
+font-size: 16px;
+font-weight: 700;
+color: var(–texto);
+margin-bottom: 2px;
+}
+.passo-info p {
+font-size: 13px;
+color: var(–texto-leve);
+line-height: 1.5;
+}
+
+/* ===================== MOCKUP GOOGLE AGENDA ===================== */
+.mockup-wrapper {
+margin: 0 24px 20px;
+border-radius: 12px;
+overflow: hidden;
+border: 1.5px solid #CBD5E1;
+background: #F8FAFC;
+}
+
+/* Barra de browser falsa */
+.browser-bar {
+background: #F1F3F4;
+padding: 8px 14px;
+display: flex;
+align-items: center;
+gap: 8px;
+border-bottom: 1px solid #DDE1E6;
+}
+.browser-dots { display: flex; gap: 5px; }
+.dot {
+width: 10px; height: 10px; border-radius: 50%;
+}
+.dot-r { background: #FC5F57; }
+.dot-y { background: #FDBD2E; }
+.dot-g { background: #27C840; }
+.browser-url {
+flex: 1;
+background: #fff;
+border: 1px solid #DDE1E6;
+border-radius: 6px;
+padding: 4px 12px;
+font-size: 11px;
+color: #555;
+font-family: monospace;
+}
+
+/* Google Calendar UI mockup */
+.gcal {
+background: #fff;
+display: flex;
+flex-direction: column;
+}
+/* Topbar do Google Calendar */
+.gcal-top {
+display: flex;
+align-items: center;
+padding: 10px 16px;
+border-bottom: 1px solid #E8EAED;
+gap: 12px;
+background: #fff;
+}
+.gcal-logo {
+display: flex;
+align-items: center;
+gap: 6px;
+font-size: 18px;
+font-weight: 400;
+color: #3c4043;
+font-family: ‘Product Sans’, sans-serif;
+}
+.gcal-logo-icon {
+font-size: 22px;
+}
+.gcal-search {
+flex: 1;
+background: #F1F3F4;
+border-radius: 24px;
+padding: 8px 16px;
+font-size: 13px;
+color: #aaa;
+border: none;
+}
+.gcal-avatar {
+width: 30px; height: 30px;
+border-radius: 50%;
+background: #4285F4;
+color: #fff;
+font-size: 13px;
+font-weight: 600;
+display: flex; align-items: center; justify-content: center;
+}
+
+/* Pop-up de “Adicionar calendário” */
+.gcal-popup-wrapper {
+display: flex;
+align-items: flex-start;
+justify-content: center;
+padding: 24px 16px 20px;
+min-height: 220px;
+background: rgba(0,0,0,0.10);
+backdrop-filter: blur(1px);
+position: relative;
+}
+.gcal-popup {
+background: #fff;
+border-radius: 12px;
+box-shadow: 0 8px 40px rgba(0,0,0,0.22);
+width: 100%;
+max-width: 340px;
+overflow: hidden;
+border: 1px solid #E0E0E0;
+animation: popupIn 0.4s ease;
+}
+@keyframes popupIn {
+from { opacity: 0; transform: scale(0.93) translateY(8px); }
+to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.gcal-popup-header {
+background: linear-gradient(90deg, #4285F4, #34A853);
+padding: 14px 18px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.gcal-popup-header-icon {
+font-size: 24px;
+}
+.gcal-popup-header h4 {
+color: #fff;
+font-family: ‘Sora’, sans-serif;
+font-size: 14px;
+font-weight: 600;
+}
+.gcal-popup-header small {
+color: rgba(255,255,255,0.8);
+font-size: 11px;
+display: block;
+margin-top: 1px;
+}
+.gcal-popup-body {
+padding: 16px 18px 12px;
+}
+.gcal-popup-row {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 10px;
+}
+.gcal-popup-row-icon { font-size: 16px; flex-shrink: 0; }
+.gcal-popup-row-text {
+font-size: 12.5px;
+color: #3c4043;
+line-height: 1.4;
+}
+.gcal-popup-row-text strong {
+display: block;
+font-size: 11px;
+color: #888;
+font-weight: 500;
+margin-bottom: 1px;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+.gcal-divider {
+height: 1px;
+background: #F0F0F0;
+margin: 12px 0;
+}
+.gcal-popup-actions {
+display: flex;
+justify-content: flex-end;
+gap: 10px;
+padding: 8px 18px 16px;
+}
+.btn-cancelar {
+padding: 8px 18px;
+border-radius: 6px;
+border: none;
+background: transparent;
+color: #4285F4;
+font-size: 13px;
+font-weight: 600;
+cursor: pointer;
+font-family: ‘DM Sans’, sans-serif;
+}
+.btn-adicionar {
+padding: 8px 22px;
+border-radius: 6px;
+border: none;
+background: #1A73E8;
+color: #fff;
+font-size: 13px;
+font-weight: 600;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 6px;
+font-family: ‘DM Sans’, sans-serif;
+box-shadow: 0 2px 8px rgba(26,115,232,0.4);
+animation: pulse-btn 2s infinite;
+}
+@keyframes pulse-btn {
+0%, 100% { box-shadow: 0 2px 8px rgba(26,115,232,0.4); }
+50% { box-shadow: 0 4px 20px rgba(26,115,232,0.7); }
+}
+.btn-adicionar::before {
+content: ‘+’;
+font-size: 18px;
+font-weight: 300;
+}
+
+/* Seta de destaque no botão */
+.seta-wrapper {
+position: absolute;
+bottom: 52px;
+right: calc(50% - 170px + 10px);
+display: flex;
+flex-direction: column;
+align-items: center;
+pointer-events: none;
+}
+.seta-label {
+background: #F59E0B;
+color: #fff;
+font-family: ‘Sora’, sans-serif;
+font-size: 11px;
+font-weight: 700;
+padding: 4px 10px;
+border-radius: 20px;
+white-space: nowrap;
+margin-bottom: 4px;
+letter-spacing: 0.5px;
+}
+.seta {
+font-size: 22px;
+animation: bounce 1s infinite;
+}
+@keyframes bounce {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(4px); }
+}
+
+/* ===================== DICA CARD ===================== */
+.dica-card {
+background: #FFFBEB;
+border-radius: 12px;
+border: 1.5px solid #FCD34D;
+padding: 16px 20px;
+margin: 0 24px 20px;
+display: flex;
+gap: 12px;
+align-items: flex-start;
+}
+.dica-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+.dica-texto { font-size: 13.5px; color: #78350F; line-height: 1.6; }
+.dica-texto strong { color: #92400E; }
+
+/* ===================== LINK BOX ===================== */
+.link-box {
+margin: 0 32px 32px;
+background: linear-gradient(135deg, #0D3B8C 0%, #1557C0 100%);
+border-radius: 16px;
+padding: 24px 28px;
+box-shadow: var(–sombra-forte);
+}
+.link-box h3 {
+font-family: ‘Sora’, sans-serif;
+color: #fff;
+font-size: 15px;
+font-weight: 700;
+margin-bottom: 12px;
+}
+.link-box-url {
+background: rgba(255,255,255,0.12);
+border: 1px solid rgba(255,255,255,0.25);
+border-radius: 10px;
+padding: 12px 16px;
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 16px;
+}
+.link-box-url span {
+color: rgba(255,255,255,0.7);
+font-size: 11px;
+font-family: monospace;
+word-break: break-all;
+flex: 1;
+line-height: 1.4;
+}
+.link-icon { font-size: 18px; flex-shrink: 0; }
+.btn-acessar {
+display: block;
+width: 100%;
+background: #fff;
+color: var(–azul);
+text-align: center;
+padding: 14px;
+border-radius: 10px;
+text-decoration: none;
+font-family: ‘Sora’, sans-serif;
+font-weight: 700;
+font-size: 15px;
+letter-spacing: 0.3px;
+transition: background 0.2s, transform 0.1s;
+box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.btn-acessar:hover {
+background: #EEF4FF;
+transform: translateY(-1px);
+}
+
+/* ===================== VANTAGENS ===================== */
+.vantagens-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+margin: 0 32px 32px;
+}
+.vantagem-item {
+background: #fff;
+border-radius: 12px;
+padding: 16px;
+border: 1px solid #E2E8F0;
+box-shadow: var(–sombra);
+display: flex;
+align-items: flex-start;
+gap: 10px;
+}
+.vantagem-icon {
+font-size: 22px;
+flex-shrink: 0;
+margin-top: 1px;
+}
+.vantagem-text h4 {
+font-family: ‘Sora’, sans-serif;
+font-size: 12.5px;
+font-weight: 700;
+color: var(–azul);
+margin-bottom: 3px;
+}
+.vantagem-text p {
+font-size: 11.5px;
+color: var(–texto-leve);
+line-height: 1.4;
+}
+
+/* ===================== RODAPÉ ===================== */
+.rodape {
+background: var(–azul);
+padding: 24px 32px;
+text-align: center;
+}
+.rodape p {
+color: rgba(255,255,255,0.6);
+font-size: 12px;
+line-height: 1.7;
+}
+.rodape strong {
+color: #fff;
+font-size: 13px;
+display: block;
+margin-bottom: 4px;
+font-family: ‘Sora’, sans-serif;
+}
+
+/* PRINT */
+@media print {
+body { background: #fff; }
+.passo-card:hover { box-shadow: var(–sombra); }
+.btn-acessar { border: 2px solid var(–azul); }
+}
+</style>
+
+</head>
+<body>
+
+<!-- ========== CAPA ========== -->
+
+<div class="capa">
+  <div class="capa-badge">📅 TRE-RN — Guia Rápido</div>
+  <h1 class="capa-titulo">Calendário Eleitoral<br>no <span>Google Agenda</span></h1>
+  <p class="capa-sub">Veja como adicionar todos os prazos eleitorais diretamente na sua agenda, em 3 passos simples.</p>
+  <div class="capa-icone-wrapper">
+    <div class="capa-icone">📆</div>
+    <div class="capa-tag">✓ Gratuito &nbsp;·&nbsp; ✓ Rápido &nbsp;·&nbsp; ✓ Oficial</div>
+  </div>
+</div>
+
+<!-- ========== INTRO ========== -->
+
+<div class="intro-box">
+  <p>Este guia mostra, em 3 passos ilustrados, como você pode ter os <strong>prazos do Calendário Eleitoral</strong> integrados ao seu Google Agenda — e receber notificações automáticas no celular ou computador.</p>
+</div>
+
+<!-- ========== PASSOS ========== -->
+
+<div class="secao">
+  <div class="secao-titulo">Passo a passo</div>
+
+  <!-- PASSO 1 -->
+
+  <div class="passo-card">
+    <div class="passo-header">
+      <div class="passo-numero">1</div>
+      <div class="passo-info">
+        <h3>Acesse o link do Calendário Eleitoral</h3>
+        <p>Clique no endereço disponível na página do Tribunal ou no botão azul ao final deste folder.</p>
+      </div>
+    </div>
+
+
+<!-- Mockup browser + URL -->
+<div class="mockup-wrapper" style="margin: 0 24px 20px;">
+  <div class="browser-bar">
+    <div class="browser-dots">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+    </div>
+    <div class="browser-url">calendar.google.com/calendar/u/0?cid=Y184Y...</div>
+  </div>
+  <div style="background:#fff; padding: 20px 16px; display:flex; align-items:center; gap:12px; border-bottom: 1px solid #eee;">
+    <span style="font-size:28px;">📅</span>
+    <div>
+      <div style="font-family:'Sora',sans-serif; font-size:14px; font-weight:700; color:#0D3B8C;">Calendário Eleitoral — TRE-RN</div>
+      <div style="font-size:12px; color:#888; margin-top:2px;">Link oficial · Acesso gratuito · Abre o Google Agenda</div>
+    </div>
+  </div>
+</div>
+
+<div class="dica-card" style="margin:0 24px 20px;">
+  <div class="dica-icon">💡</div>
+  <div class="dica-texto"><strong>Dica:</strong> Você pode acessar pelo celular ou computador. O link abre automaticamente o Google Agenda.</div>
+</div>
+
+
+  </div>
+
+  <!-- PASSO 2 -->
+
+  <div class="passo-card">
+    <div class="passo-header">
+      <div class="passo-numero">2</div>
+      <div class="passo-info">
+        <h3>Clique em <span style="color:#1A73E8; font-family:'Sora',sans-serif;">+ Adicionar</span> na janela que aparecer</h3>
+        <p>O Google Agenda abrirá uma janela perguntando se deseja adicionar o calendário. Clique no botão azul.</p>
+      </div>
+    </div>
+
+
+<!-- Mockup Google Calendar com popup -->
+<div class="mockup-wrapper" style="margin: 0 24px 20px; position:relative;">
+  <div class="browser-bar">
+    <div class="browser-dots">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+    </div>
+    <div class="browser-url">calendar.google.com</div>
+  </div>
+
+  <!-- Topbar Google Calendar -->
+  <div class="gcal-top">
+    <div class="gcal-logo">
+      <span class="gcal-logo-icon">📅</span>
+      <span style="color:#3c4043; font-size:16px;">Google Agenda</span>
+    </div>
+    <div class="gcal-search">Pesquisar</div>
+    <div class="gcal-avatar">U</div>
+  </div>
+
+  <!-- Fundo esmaecido + popup -->
+  <div class="gcal-popup-wrapper">
+    <div class="gcal-popup">
+      <div class="gcal-popup-header">
+        <div class="gcal-popup-header-icon">📆</div>
+        <div>
+          <h4>Calendário Eleitoral</h4>
+          <small>Tribunal Regional Eleitoral do Rio Grande do Norte</small>
+        </div>
+      </div>
+      <div class="gcal-popup-body">
+        <div class="gcal-popup-row">
+          <div class="gcal-popup-row-icon">🏛️</div>
+          <div class="gcal-popup-row-text">
+            <strong>Proprietário</strong>
+            Tribunal Regional Eleitoral do Rio Grande do Norte
+          </div>
+        </div>
+        <div class="gcal-popup-row">
+          <div class="gcal-popup-row-icon">🔓</div>
+          <div class="gcal-popup-row-text">
+            <strong>Acesso</strong>
+            Público · Gratuito
+          </div>
+        </div>
+        <div class="gcal-popup-row">
+          <div class="gcal-popup-row-icon">🔔</div>
+          <div class="gcal-popup-row-text">
+            <strong>Notificações</strong>
+            Você receberá alertas automáticos dos prazos
+          </div>
+        </div>
+        <div class="gcal-divider"></div>
+        <div style="font-size:12px; color:#888; line-height:1.5;">
+          Ao adicionar, este calendário aparecerá na sua lista de agendas com todas as datas eleitorais.
+        </div>
+      </div>
+      <div class="gcal-popup-actions">
+        <button class="btn-cancelar">Cancelar</button>
+        <button class="btn-adicionar">Adicionar</button>
+      </div>
+    </div>
+
+    <!-- Seta apontando para o botão -->
+    <div class="seta-wrapper">
+      <div class="seta-label">👆 Clique aqui!</div>
+      <div class="seta">⬇️</div>
+    </div>
+  </div>
+</div>
+
+<div class="dica-card" style="margin:0 24px 20px;">
+  <div class="dica-icon">⚠️</div>
+  <div class="dica-texto"><strong>Atenção:</strong> Você precisa estar logado com uma conta Google (Gmail) para adicionar o calendário e receber notificações.</div>
+</div>
+
+
+  </div>
+
+  <!-- PASSO 3 -->
+
+  <div class="passo-card">
+    <div class="passo-header">
+      <div class="passo-numero" style="background:#16A34A;">✓</div>
+      <div class="passo-info">
+        <h3>Pronto! O Calendário Eleitoral está na sua agenda</h3>
+        <p>Todas as datas e prazos aparecerão automaticamente. Você também receberá notificações no celular.</p>
+      </div>
+    </div>
+
+
+<!-- Mockup agenda com eventos -->
+<div class="mockup-wrapper" style="margin: 0 24px 20px;">
+  <div class="browser-bar">
+    <div class="browser-dots">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+    </div>
+    <div class="browser-url">calendar.google.com — Minha agenda</div>
+  </div>
+
+  <div class="gcal-top">
+    <div class="gcal-logo">
+      <span class="gcal-logo-icon">📅</span>
+      <span style="color:#3c4043; font-size:16px;">Google Agenda</span>
+    </div>
+    <div class="gcal-search">Pesquisar</div>
+    <div class="gcal-avatar">U</div>
+  </div>
+
+  <!-- Mini calendário com eventos -->
+  <div style="background:#fff; padding: 16px;">
+    <!-- Sidebar de calendários -->
+    <div style="margin-bottom:16px; padding:10px 12px; background:#F8F9FA; border-radius:8px; border:1px solid #E8EAED;">
+      <div style="font-size:11px; font-weight:700; color:#3c4043; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">Meus Calendários</div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+        <div style="width:12px;height:12px;border-radius:3px;background:#4285F4;flex-shrink:0;"></div>
+        <span style="font-size:12.5px; color:#3c4043;">Minha agenda</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; background:#E8F5E9; border-radius:6px; padding:5px 8px;">
+        <div style="width:12px;height:12px;border-radius:3px;background:#0D3B8C;flex-shrink:0;"></div>
+        <span style="font-size:12.5px; color:#0D3B8C; font-weight:600;">📅 Calendário Eleitoral ✓</span>
+      </div>
+    </div>
+
+    <!-- Eventos exemplo -->
+    <div style="font-size:11px; font-weight:700; color:#3c4043; margin-bottom:10px; text-transform:uppercase; letter-spacing:0.5px;">Próximos Prazos</div>
+
+    <div style="border-left:3px solid #0D3B8C; border-radius:4px; background:#EEF2FF; padding:8px 12px; margin-bottom:8px;">
+      <div style="font-size:11px; color:#6B7280; margin-bottom:2px;">📅 6 de maio</div>
+      <div style="font-size:13px; font-weight:600; color:#0D3B8C;">Último dia para o eleitor realizar alistamento, transferência e revisão eleitoral</div>
+    </div>
+    <div style="border-left:3px solid #1557C0; border-radius:4px; background:#EEF2FF; padding:8px 12px; margin-bottom:8px;">
+      <div style="font-size:11px; color:#6B7280; margin-bottom:2px;">📅 15 de agosto</div>
+      <div style="font-size:13px; font-weight:600; color:#1557C0;">Último dia para registrar candidatura pelos partidos</div>
+    </div>
+    <div style="border-left:3px solid #3B82F6; border-radius:4px; background:#EEF2FF; padding:8px 12px;">
+      <div style="font-size:11px; color:#6B7280; margin-bottom:2px;">📅 16 de agosto</div>
+      <div style="font-size:13px; font-weight:600; color:#3B82F6;">Início da propaganda eleitoral</div>
+    </div>
+
+    <div style="margin-top:14px; padding:10px 12px; background:#F0FDF4; border-radius:8px; border:1px solid #BBF7D0; display:flex; gap:8px; align-items:center;">
+      <span style="font-size:18px;">🔔</span>
+      <span style="font-size:12px; color:#166534; line-height:1.4;"><strong>Notificações ativas!</strong> Você receberá alertas automáticos antes de cada prazo.</span>
+    </div>
+  </div>
+</div>
+
+<div class="dica-card" style="margin:0 24px 20px; background:#F0FDF4; border-color:#86EFAC;">
+  <div class="dica-icon">✅</div>
+  <div class="dica-texto" style="color:#14532D;"><strong>Sincronização automática:</strong> Qualquer atualização oficial no Calendário Eleitoral aparecerá automaticamente na sua agenda, sem precisar fazer nada.</div>
+</div>
+
+
+  </div>
+</div>
+
+<!-- ========== VANTAGENS ========== -->
+
+<div class="secao" style="padding-top:4px;">
+  <div class="secao-titulo">Por que usar?</div>
+</div>
+<div class="vantagens-grid">
+  <div class="vantagem-item">
+    <div class="vantagem-icon">🔔</div>
+    <div class="vantagem-text">
+      <h4>Alertas automáticos</h4>
+      <p>Receba notificações antes dos prazos vencerem</p>
+    </div>
+  </div>
+  <div class="vantagem-item">
+    <div class="vantagem-icon">📱</div>
+    <div class="vantagem-text">
+      <h4>Celular e PC</h4>
+      <p>Acesse de qualquer dispositivo, em qualquer lugar</p>
+    </div>
+  </div>
+  <div class="vantagem-item">
+    <div class="vantagem-icon">🔄</div>
+    <div class="vantagem-text">
+      <h4>Sempre atualizado</h4>
+      <p>Mudanças oficiais refletidas automaticamente</p>
+    </div>
+  </div>
+  <div class="vantagem-item">
+    <div class="vantagem-icon">🆓</div>
+    <div class="vantagem-text">
+      <h4>Gratuito</h4>
+
+
+</div>
+
+
+  </div>
+</div>
+
+<!-- ========== LINK BOX ========== -->
+
+<div class="link-box">
+  <h3>🔗 Acesse o Calendário Eleitoral</h3>
+  <div class="link-box-url">
+    <span class="link-icon">🌐</span>
+    <span>calendar.google.com/calendar/u/0?cid=Y184YTZlOGU2MTVkNzllZmI3Y2MyNWRlYjkyOGQ4MDZlNDcwMjA5N2NkNDAwMjg3NWVlMTM2OGVmY2E0NDdhMzU2QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20</span>
+  </div>
+  <a class="btn-acessar" href="https://calendar.google.com/calendar/u/0?cid=Y19mMmY1MDM2NTc0NGRkMWE2ODE2NzdlM2ExMjUzNzY3YmI2NGE4N2Q0MzRkYTg5ZjQzNjZmZTZmMGViMWY5ODI1QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20" target="_blank">
+    📅 &nbsp; Abrir e Adicionar à Minha Agenda
+  </a>
+</div>
+
+<!-- ========== RODAPÉ ========== -->
+
+<div class="rodape">
+  <strong>Tribunal Regional Eleitoral do Rio Grande do Norte</strong>
+  <p>Elaborado pela Coordenadoria de Gestão da Informação</p>
+</div>
+
+</body>
